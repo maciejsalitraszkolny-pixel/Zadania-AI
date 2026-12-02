@@ -1,0 +1,94 @@
+ Zadanie 1 NAZWY POSTACI : 
+      klasa     postac  atak  wygrane
+0  Wojownik   Rycerz A    70        6
+1  Wojownik  Rycerz  B    75        7
+2  Wojownik   Rycerz C    65        5
+3       Mag      Mag A    95        8
+4       Mag      Mag B    90        7
+5       Mag      Mag C    90        6
+6   Lucznik  Lucznik A    85        7
+7   Lucznik  Lucznik B    82        6
+8   Lucznik  Lucznik C    88        8
+
+Zadanie 2 ŚREDNI ATAK k: 
+82.22222222222223
+
+Zadanie 3 NAJWIĘSZKA ILOŚĆ WYGRANYCH: 
+8
+------------------------------------------------
+Zadanie 4: Zmiana ataku Rycerza A na 100
+Średni atak po zmianie: 
+85.55555555555556
+------------------------------------------------
+Zadanie 5 POSTACIE KTÓRE WYGRAŁY MINIMUM 7 RAZY : 
+
+      postac     klasa  atak  obrona  wygrane
+1  Rycerz  B  Wojownik    75      85        7
+3      Mag A       Mag    95      35        8
+4      Mag B       Mag    90      30        7
+6  Lucznik A   Lucznik    85      50        7
+8  Lucznik C   Lucznik    88      45        8
+------------------------------------------------
+Zadanie 6 Obrażenia od największych do najmniejszych
+
+      postac     klasa  atak  obrona  wygrane
+3      Mag A       Mag    95      35        8
+5      Mag C       Mag    90      40        6
+4      Mag B       Mag    90      30        7
+8  Lucznik C   Lucznik    88      45        8
+6  Lucznik A   Lucznik    85      50        7
+7  Lucznik B   Lucznik    82      55        6
+1  Rycerz  B  Wojownik    75      85        7
+0   Rycerz A  Wojownik    70      90        6
+2   Rycerz C  Wojownik    65      95        5
+------------------------------------------------
+Zadanie 7 ŚREDNI ATAK KAŻDEJ KLASY
+
+klasa
+Lucznik     85.000000
+Mag         91.666667
+Wojownik    70.000000
+Name: atak, dtype: float64
+------------------------------------------------
+Zadanie 8 ZMIANA ATAK MAGA B NA 90 I NOWY ŚREDNI ATAK MAGÓW
+klasa
+Lucznik     85.000000
+Mag         91.666667
+Wojownik    70.000000
+Name: atak, dtype: float64
+------------------------------------------------
+
+----------------------------------------------------------------------------------------------
+Która klasa postaci wydaje się najsilniejsza i dlaczego: 
+
+Na podstawie danych z tabeli najsilniejszą klasą pod względem ofensywy i skuteczności w wygranych wydaje się Mag, choć Łucznik jest najbardziej zrównoważony, a Wojownik dominuje w obronie.
+
+Dlaczego Mag wypada najmocniej
+Najwyższy atak: Średni atak Magów wynosi 91,67 (suma 275 pkt, zakres od 90 do 95), co daje im wyraźną przewagę obrażeń nad Łucznikiem (85,0) i Wojownikiem (70,0).
+
+Wysoka skuteczność: Średnia liczba wygranych dla klasy Mag to 7,0 (suma 21 wygranych), ex aequo z Łucznikiem i wyżej niż u Wojownika (6,0).
+
+Słaby punkt: Niska obrona — średnio 35,0 (zakres od 30 do 40), przez co Magowie są najbardziej podatni na kontrataki.
+
+Podsumowanie
+Pod kątem zadawania obrażeń i wyniku (atak + wygrane): wygrywa Mag (szczególnie Mag A z atakiem 95 i 8 wygranymi).
+
+Pod kątem wszechstronności: Łucznik łączy solidny atak (85) ze średnią obroną (50) i równie wysoką liczbą wygranych (7,0 średnio).
+
+Pod kątem wytrzymałości: Wojownik ma najwyższą obronę (90,0), ale niższy atak przekłada się na najmniejszą łączną liczbę wygranych (18).
+-------------------------------------------------------------------------------------------------------
+
+Zaproponowanie jednej zmiany statystyk, która mogłaby poprawić balans gry:
+
+Proponowana zmiana: zwiększenie ataku wszystkich postaci klasy Wojownik o +10 punktów (np. w kodzie: df.loc[df['klasa'] == 'Wojownik', 'atak'] += 10).
+
+Dlaczego ta zmiana poprawia balans
+Niweluje problem niskiej skuteczności Wojowników: Obecnie Wojownik ma najniższy średni atak (70,0) i najmniejszą średnią liczbę wygranych (6,0), mimo że ma najwyższą obronę (90,0). Dodatkowe +10 do ataku podnosi średni atak klasy do 80,0 (Rycerz A: 80, Rycerz B: 85, Rycerz C: 75), dzięki czemu łatwiej im kończyć starcia.
+
+Zachowuje tożsamość każdej klasy: Mag nadal pozostaje liderem obrażeń (91,67) przy niskiej obronie (35,0), Łucznik zachowuje pozycję najbardziej uniwersalnego wyboru (85,0 ataku / 50,0 obrony), a Wojownik zyskuje realną siłę uderzenia bez odbierania mu roli „twardego” obrońcy.
+
+Spójność z poprzednimi zadaniami: W zadaniach pojawiła się zmiana ataku Rycerza A na 100 — podbicie ataku całej klasy Wojownik to systemowe, równe wzmocnienie całej grupy zamiast punktowego wyjątku.
+
+Moje dwa zdania: 
+Zgadzam się z tą propozycją, ponieważ podniesienie ataku klasy Wojownik o 10 punktów wyrównuje ich szanse w starciach bez odbierania im roli najlepszego obrońcy. 
+Dzięki temu Rycerz A ma teraz 80 ataku, Rycerz B osiąga 85 ataku, a Rycerz C zyskuje 75 ataku przy zachowaniu wysokiej obrony.
